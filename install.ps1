@@ -1,13 +1,16 @@
 # MonitorDeck installer for Windows.
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+#   powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -NoLaunch
+
+param(
+    [switch]$NoLaunch
+)
 
 $ErrorActionPreference = "Stop"
 $repo = "abirhassanBD/MonitorDeck"
-$assetName = "MonitorDeck-win-x64.zip"
+$assetName = "MonitorDeckSetup.exe"
 $installDir = Join-Path $env:LOCALAPPDATA "Programs\MonitorDeck"
-$startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
-$shortcutPath = Join-Path $startMenu "MonitorDeck.lnk"
 
 Write-Host ""
 Write-Host "  MonitorDeck installer" -ForegroundColor Magenta
@@ -33,7 +36,7 @@ if (-not $hasRuntime) {
     }
 }
 
-# --- Download the latest release ------------------------------------------
+# --- Download the latest setup --------------------------------------------
 $tmp = Join-Path $env:TEMP ("MonitorDeck-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 
@@ -57,13 +60,13 @@ catch {
     # The GitHub API can be rate-limited. The latest download link still works.
 }
 
-$zip = Join-Path $tmp $assetName
+$setupPath = Join-Path $tmp $assetName
 Write-Host ""
 Write-Host "  Downloading MonitorDeck..." -ForegroundColor Cyan
-Invoke-WebRequest -Uri $downloadUrl -OutFile $zip -UseBasicParsing
+Invoke-WebRequest -Uri $downloadUrl -OutFile $setupPath -UseBasicParsing
 
 if ($expectedHash) {
-    $actualHash = (Get-FileHash $zip -Algorithm SHA256).Hash
+    $actualHash = (Get-FileHash $setupPath -Algorithm SHA256).Hash
     if ($actualHash -ne $expectedHash.ToUpperInvariant()) {
         Remove-Item $tmp -Recurse -Force
         throw "Download checksum failed. Please try again."
@@ -72,34 +75,24 @@ if ($expectedHash) {
 }
 
 # --- Install ---------------------------------------------------------------
-Write-Host "  Installing to $installDir" -ForegroundColor Cyan
-Expand-Archive -Path $zip -DestinationPath $tmp -Force
+Write-Host "  Installing MonitorDeck..." -ForegroundColor Cyan
+$process = Start-Process -FilePath $setupPath -ArgumentList "/S" -PassThru -Wait
 
-Get-Process MonitorDeck -ErrorAction SilentlyContinue | Stop-Process -Force
-Start-Sleep -Milliseconds 500
-
-if (Test-Path $installDir) {
-    Remove-Item $installDir -Recurse -Force
+if ($process.ExitCode -ne 0) {
+    Remove-Item $tmp -Recurse -Force
+    throw "Setup failed with exit code $($process.ExitCode)."
 }
-New-Item -ItemType Directory -Path $installDir -Force | Out-Null
-Copy-Item (Join-Path $tmp "*") $installDir -Recurse -Force
-Remove-Item $tmp -Recurse -Force
 
-# --- Start Menu shortcut ---------------------------------------------------
-$shell = New-Object -ComObject WScript.Shell
-$shortcut = $shell.CreateShortcut($shortcutPath)
-$shortcut.TargetPath = Join-Path $installDir "MonitorDeck.exe"
-$shortcut.WorkingDirectory = $installDir
-$shortcut.IconLocation = Join-Path $installDir "MonitorDeck.exe"
-$shortcut.Description = "MonitorDeck"
-$shortcut.Save()
+Remove-Item $tmp -Recurse -Force
 
 Write-Host ""
 Write-Host "  MonitorDeck installed." -ForegroundColor Green
 Write-Host "  Start it from the Start Menu or run:" -ForegroundColor DarkGray
 Write-Host "  $installDir\MonitorDeck.exe" -ForegroundColor DarkGray
 
-$launch = Read-Host "  Launch MonitorDeck now? [Y/n]"
-if ($launch -notmatch "^(n|no)$") {
-    Start-Process (Join-Path $installDir "MonitorDeck.exe")
+if (-not $NoLaunch) {
+    $launch = Read-Host "  Launch MonitorDeck now? [Y/n]"
+    if ($launch -notmatch "^(n|no)$") {
+        Start-Process (Join-Path $installDir "MonitorDeck.exe")
+    }
 }
