@@ -106,6 +106,14 @@ dotnet build MonitorDeck.csproj -c Release
 
 The app will be in `bin\Release\net9.0-windows\MonitorDeck.exe`.
 
+To build the setup executable:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\build-setup.ps1
+```
+
+The setup will be in `artifacts\MonitorDeckSetup.exe`.
+
 ## Project layout
 
 ```

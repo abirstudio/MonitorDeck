@@ -19,3 +19,4 @@ First public release.
 - Start with Windows, start minimized to tray, restore last picture,
   remember window and last page.
 - Portable build for Windows 10/11 x64.
+- Per-user setup executable, one-command PowerShell installer and winget manifest.
