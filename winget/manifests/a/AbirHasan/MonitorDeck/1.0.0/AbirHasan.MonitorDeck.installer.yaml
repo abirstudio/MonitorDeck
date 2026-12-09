@@ -12,7 +12,7 @@ Dependencies:
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/abirhassanBD/MonitorDeck/releases/download/v1.0.0/MonitorDeckSetup.exe
-  InstallerSha256: 387875A3354AD306EE56F83154829A3C7C62E0EE42244E08F1875F3AE231B5E8
+  InstallerSha256: FE3B37079D8AB7B4A26BCE014BFFD65DD5D7BE38ACE6AF18EFE41ABE9A709867
   InstallerType: exe
   InstallerSwitches:
     Silent: /S

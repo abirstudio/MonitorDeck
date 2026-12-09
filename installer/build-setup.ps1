@@ -23,16 +23,25 @@ if (Test-Path $zipPath) {
 Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
 
 Write-Host "Building setup..."
+$iconPath = Join-Path $root "Assets\app.ico"
+$setupSource = Join-Path $PSScriptRoot "MonitorDeckSetup.cs"
+$resourceArg = "/resource:$zipPath,MonitorDeck.zip"
+$refSystem = "/r:" + (Join-Path $framework "System.dll")
+$refCore = "/r:" + (Join-Path $framework "System.Core.dll")
+$refForms = "/r:" + (Join-Path $framework "System.Windows.Forms.dll")
+$refCompression = "/r:" + (Join-Path $framework "System.IO.Compression.dll")
+$refCompressionFileSystem = "/r:" + (Join-Path $framework "System.IO.Compression.FileSystem.dll")
+
 & (Join-Path $framework "csc.exe") /nologo /target:winexe /platform:x64 /optimize+ `
-    /out:$setupPath `
-    /win32icon:(Join-Path $root "Assets\app.ico") `
-    /resource:"$zipPath,MonitorDeck.zip" `
-    /r:(Join-Path $framework "System.dll") `
-    /r:(Join-Path $framework "System.Core.dll") `
-    /r:(Join-Path $framework "System.Windows.Forms.dll") `
-    /r:(Join-Path $framework "System.IO.Compression.dll") `
-    /r:(Join-Path $framework "System.IO.Compression.FileSystem.dll") `
-    (Join-Path $PSScriptRoot "MonitorDeckSetup.cs")
+    "/out:$setupPath" `
+    "/win32icon:$iconPath" `
+    $resourceArg `
+    $refSystem `
+    $refCore `
+    $refForms `
+    $refCompression `
+    $refCompressionFileSystem `
+    $setupSource
 
 if ($LASTEXITCODE -ne 0) {
     throw "Setup build failed."

@@ -46,8 +46,7 @@ static class Program
                 return 0;
             }
 
-            Install(silent);
-            return 0;
+            return Install(silent) ? 0 : 1;
         }
         catch (Exception ex)
         {
@@ -63,8 +62,13 @@ static class Program
         }
     }
 
-    private static void Install(bool silent)
+    private static bool Install(bool silent)
     {
+        if (!EnsureRuntime(silent))
+        {
+            return false;
+        }
+
         StopApp();
 
         string tempDir = Path.Combine(Path.GetTempPath(), "MonitorDeckSetup-" + Guid.NewGuid().ToString("N"));
@@ -133,6 +137,85 @@ static class Program
             {
             }
         }
+
+        return true;
+    }
+
+    private static bool EnsureRuntime(bool silent)
+    {
+        if (HasDesktopRuntime())
+        {
+            return true;
+        }
+
+        if (!silent)
+        {
+            DialogResult answer = MessageBox.Show(
+                "MonitorDeck needs the .NET 9 Desktop Runtime.\n\nInstall it now?",
+                "MonitorDeck Setup",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes)
+            {
+                return false;
+            }
+        }
+
+        try
+        {
+            ProcessStartInfo info = new ProcessStartInfo(
+                "winget.exe",
+                "install --id Microsoft.DotNet.DesktopRuntime.9 -e --silent --accept-package-agreements --accept-source-agreements");
+            info.UseShellExecute = false;
+            info.CreateNoWindow = true;
+
+            using (Process process = Process.Start(info))
+            {
+                process.WaitForExit();
+            }
+        }
+        catch
+        {
+        }
+
+        if (HasDesktopRuntime())
+        {
+            return true;
+        }
+
+        if (!silent)
+        {
+            MessageBox.Show(
+                "The .NET 9 Desktop Runtime is missing.\n\nInstall it from https://dotnet.microsoft.com/download/dotnet/9.0 and run setup again.",
+                "MonitorDeck Setup",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+        }
+
+        return false;
+    }
+
+    private static bool HasDesktopRuntime()
+    {
+        string root = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            "dotnet", "shared", "Microsoft.WindowsDesktop.App");
+
+        if (!Directory.Exists(root))
+        {
+            return false;
+        }
+
+        foreach (string dir in Directory.GetDirectories(root))
+        {
+            if (Path.GetFileName(dir).StartsWith("9.", StringComparison.Ordinal))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void Uninstall(bool silent, bool fromTemp)
