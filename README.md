@@ -10,7 +10,21 @@ No ads. No telemetry. No driver installs.
 
 ![MonitorDeck overview](docs/screenshots/overview.png)
 
-## Download and install
+## Install
+
+### One command (recommended)
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+```
+
+This installs to `%LOCALAPPDATA%\Programs\MonitorDeck`, adds a Start Menu shortcut, and installs the .NET 9 Desktop Runtime if it is missing.
+
+### Installer
+
+Download **`MonitorDeckSetup.exe`** from **[Releases](../../releases/latest)** and run it. No admin prompt.
+
+### Portable zip
 
 1. Open **[Releases](../../releases/latest)**.
 2. Download **`MonitorDeck-win-x64.zip`**.
@@ -18,7 +32,13 @@ No ads. No telemetry. No driver installs.
 4. Install the **[.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)** (one time).
 5. Run **`MonitorDeck.exe`**.
 
-That is all. No installer, no admin prompt, no background service.
+### Winget
+
+A winget package is in review. After approval:
+
+```powershell
+winget install --id AbirHasan.MonitorDeck -e
+```
 
 > Windows SmartScreen may warn because the app is not code-signed. Choose **More info → Run anyway**.
 >
@@ -93,6 +113,10 @@ MonitorDeck/
 ├─ Native/                 DDC/CI, EDID, display modes, settings, Windows integration
 ├─ Assets/                 App icon
 ├─ docs/screenshots/       README images
+├─ installer/              Small setup exe and its build script
+├─ winget/                 Winget manifest
+├─ install.ps1             One-command installer
+├─ uninstall.ps1           One-command uninstaller
 ├─ MainWindow.xaml(.cs)    Dashboard
 ├─ BrightnessFlyout.xaml   Tray slider
 └─ MonitorDeck.csproj

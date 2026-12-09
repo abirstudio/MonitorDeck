@@ -1,29 +1,50 @@
 # Install MonitorDeck
 
-MonitorDeck is portable. There is no installer and no admin prompt.
+MonitorDeck is a portable Windows app. It never asks for admin rights and does not run a background service.
 
 ## What you need
 
 - Windows 10 or Windows 11 (64-bit)
-- The **[.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)**
 - An HDMI or DisplayPort cable
 - **DDC/CI enabled** in your monitor menu
+- The **[.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)** (the installer can add it for you)
 
 ![MonitorDeck overview](docs/screenshots/overview.png)
 
-## Steps
+## Option 1: installer (recommended)
+
+1. Open the **[Releases page](../../releases/latest)**.
+2. Download **`MonitorDeckSetup.exe`**.
+3. Run it.
+4. If .NET 9 is missing, the setup installs it with winget automatically.
+5. Launch MonitorDeck from the Start Menu.
+
+The app is installed to:
+
+```
+%LOCALAPPDATA%\Programs\MonitorDeck
+```
+
+Windows may show a SmartScreen warning because the app is not code-signed.
+Choose **More info → Run anyway**.
+
+## Option 2: one command
+
+Open PowerShell and run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+```
+
+This downloads the latest release, installs it to the same folder, and adds a Start Menu shortcut.
+
+## Option 3: portable zip
 
 1. Open the **[Releases page](../../releases/latest)**.
 2. Download **`MonitorDeck-win-x64.zip`**.
 3. Right-click the zip and choose **Extract All**.
-4. Open the extracted folder.
-5. If the app does not start, install the
-   **[.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)**
-   and try again.
-6. Run **`MonitorDeck.exe`**.
-
-Windows may show a SmartScreen warning because the app is not code-signed.
-Choose **More info → Run anyway**.
+4. Install the **[.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)** if the app does not start.
+5. Run **`MonitorDeck.exe`**.
 
 ## First run
 
@@ -53,6 +74,14 @@ Open **Settings** and turn on **Start with Windows**.
 Turn on **Start minimized to tray** if you want it to stay hidden at login.
 
 ## Uninstall
+
+**Installer or one-command install**
+
+1. Open Windows **Settings → Apps → Installed apps**.
+2. Find **MonitorDeck** and choose **Uninstall**.
+3. Optional: delete `%LOCALAPPDATA%\MonitorDeck` to remove saved settings.
+
+**Portable zip**
 
 1. Turn off **Start with Windows** in Settings.
 2. Right-click the tray icon and choose **Exit**.
