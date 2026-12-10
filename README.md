@@ -15,7 +15,7 @@ No ads. No telemetry. No driver installs.
 ### One command (recommended)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirstudio/MonitorDeck/main/install.ps1 | iex"
 ```
 
 This installs to `%LOCALAPPDATA%\Programs\MonitorDeck`, adds a Start Menu shortcut, and installs the .NET 9 Desktop Runtime if it is missing.
@@ -99,7 +99,7 @@ Delete that file to reset everything. Startup uses the current-user Run key and 
 Requirements: Windows 10/11, .NET 9 SDK.
 
 ```powershell
-git clone https://github.com/abirhassanBD/MonitorDeck.git
+git clone https://github.com/abirstudio/MonitorDeck.git
 cd MonitorDeck
 dotnet build MonitorDeck.csproj -c Release
 ```

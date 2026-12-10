@@ -11,7 +11,7 @@ Dependencies:
     MinimumVersion: 9.0.0
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/abirhassanBD/MonitorDeck/releases/download/v1.0.0/MonitorDeckSetup.exe
+  InstallerUrl: https://github.com/abirstudio/MonitorDeck/releases/download/v1.0.0/MonitorDeckSetup.exe
   InstallerSha256: FE3B37079D8AB7B4A26BCE014BFFD65DD5D7BE38ACE6AF18EFE41ABE9A709867
   InstallerType: exe
   InstallerSwitches:

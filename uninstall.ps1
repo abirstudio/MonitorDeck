@@ -1,6 +1,6 @@
 # MonitorDeck uninstaller for Windows.
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/uninstall.ps1 | iex"
+#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirstudio/MonitorDeck/main/uninstall.ps1 | iex"
 
 $ErrorActionPreference = "Stop"
 $installDir = Join-Path $env:LOCALAPPDATA "Programs\MonitorDeck"

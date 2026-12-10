@@ -1,6 +1,6 @@
 # MonitorDeck installer for Windows.
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirstudio/MonitorDeck/main/install.ps1 | iex"
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -NoLaunch
 
 param(
@@ -8,7 +8,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$repo = "abirhassanBD/MonitorDeck"
+$repo = "abirstudio/MonitorDeck"
 $assetName = "MonitorDeckSetup.exe"
 $installDir = Join-Path $env:LOCALAPPDATA "Programs\MonitorDeck"
 

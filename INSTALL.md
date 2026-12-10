@@ -33,7 +33,7 @@ Choose **More info → Run anyway**.
 Open PowerShell and run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirhassanBD/MonitorDeck/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/abirstudio/MonitorDeck/main/install.ps1 | iex"
 ```
 
 This downloads the latest release, installs it to the same folder, and adds a Start Menu shortcut.
